@@ -145,7 +145,7 @@ export function createSound(button: HTMLButtonElement): Sound {
     }
   }
 
-  /** Only called from a gesture, so the browser lets the context run. */
+  /** Safe to call at any time. Where the browser blocks autoplay, the context waits and the next gesture resumes it. */
   function engage(): void {
     if (!wanted) return
     if (!context) {
@@ -191,10 +191,11 @@ export function createSound(button: HTMLButtonElement): Sound {
 
   // The render loop stops with the tab, so update cannot do this.
   document.addEventListener('visibilitychange', () => {
-    if (!context) return
-    if (document.hidden) context.suspend().catch(() => {})
-    else if (wanted) context.resume().catch(() => {})
+    if (document.hidden) context?.suspend().catch(() => {})
+    else engage()
   })
+  // A tab opened in the background stays quiet until it is seen.
+  if (!document.hidden) engage()
 
   return {
     update(dt, x, z, speed) {

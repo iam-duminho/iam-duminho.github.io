@@ -51,7 +51,7 @@ Imports go one way. `core` and `content` import nothing from the other folders. 
 
 ### Sound
 
-- `src/app/sound.ts` owns all audio. Browsers block audio until the visitor clicks, taps, or presses a key, so create the `AudioContext` only in such a handler.
+- `src/app/sound.ts` owns all audio. The page tries to play at load, but most browsers block audio until the visitor clicks, taps, or presses a key. Keep the gesture handlers that resume the `AudioContext`.
 - The sound button shows whether sound is audible, not only what the visitor chose.
 - `sea.mp3` repeats without a seam between 0.25 s and 40.25 s. If you replace the file, update the loop points.
 - Add only audio with a licence that allows public use, and credit it in `README.md`.
