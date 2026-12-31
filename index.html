@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Minh Hoang, AI-ready fullstack engineer</title>
+    <meta name="description" content="Minh Hoang is an AI-ready fullstack engineer who designs, builds and ships whole systems: frontend, backend, AI engineering, CI/CD and cloud." />
+    <meta name="theme-color" content="#2450e0" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Minh Hoang, AI-ready fullstack engineer" />
+    <meta property="og:description" content="I design, build and ship whole systems, with AI in the loop. Sail a paper boat through the portfolio." />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <script>document.documentElement.classList.add('js', 'in-hero')</script>
+  </head>
+  <body>
+    <div class="fallback" aria-hidden="true">
+      <svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f58fa6" />
+            <stop offset="1" stop-color="#ffd0d2" />
+          </linearGradient>
+        </defs>
+        <rect width="1200" height="800" fill="url(#sky)" />
+        <circle cx="980" cy="210" r="86" fill="#ffc93c" />
+        <path d="M120 250h210l30 30H90zM640 170h180l26 26H610zM300 340h150l24 24H280z" fill="#fffdf8" opacity=".85" />
+        <path d="M0 470 90 440 180 470 270 440 360 470 450 440 540 470 630 440 720 470 810 440 900 470 990 440 1080 470 1200 440V800H0z" fill="#5f86ff" />
+        <path d="M0 540 110 510 220 540 330 510 440 540 550 510 660 540 770 510 880 540 990 510 1100 540 1200 510V800H0z" fill="#2450e0" />
+        <path d="M0 640 130 612 260 640 390 612 520 640 650 612 780 640 910 612 1040 640 1200 612V800H0z" fill="#1f3fb8" />
+        <g transform="translate(880 470) scale(2.6)">
+          <path d="M10 40h44l-8 10H18z" fill="#fffdf8" />
+          <path d="M32 6v32H12z" fill="#fffdf8" />
+          <path d="M35 16l18 22H35z" fill="#dfe4f5" />
+          <path d="M32 6v32h-7z" fill="#ff4f2e" />
+        </g>
+      </svg>
+    </div>
+    <canvas id="stage" aria-hidden="true"></canvas>
+
+    <header class="bar">
+      <a class="wordmark" href="#top">Minh Hoang</a>
+      <nav class="route" aria-label="Chapters">
+        <ol>
+          <li><a href="#frontend"><span>Frontend</span></a></li>
+          <li><a href="#backend"><span>Backend</span></a></li>
+          <li><a href="#ai"><span>AI</span></a></li>
+          <li><a href="#cicd"><span>CI/CD</span></a></li>
+        </ol>
+      </nav>
+      <button class="btn btn-small" type="button" data-action="helm">Take the helm</button>
+    </header>
+
+    <main class="page" id="page">
+      <section class="hero" id="top">
+        <h1 class="name">Minh Hoang</h1>
+        <div class="hero-copy">
+          <p class="role">AI-ready fullstack engineer</p>
+          <p class="pitch">I design, build and ship whole systems, with AI in the loop.</p>
+          <div class="actions">
+            <button class="btn" type="button" data-action="helm">Take the helm</button>
+            <a class="btn btn-ghost" href="#frontend">Follow the tour</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter" id="frontend" data-side="left">
+        <div class="sheet">
+          <article class="card">
+            <p class="kicker">01 / Frontend</p>
+            <h2>The side people see</h2>
+            <p>I build interfaces in TypeScript with React, Next.js and Vue.</p>
+            <ul class="tools" aria-label="Tools">
+              <li>TypeScript</li>
+              <li>React</li>
+              <li>Next.js</li>
+              <li>Vue.js</li>
+              <li>Pinia</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="chapter" id="backend" data-side="right">
+        <div class="sheet">
+          <article class="card">
+            <p class="kicker">02 / Backend and architecture</p>
+            <h2>The side they don’t</h2>
+            <p>I design and write the services behind the interface, in Go and Node.js. APIs, event streams and long-running workflows.</p>
+            <ul class="tools" aria-label="Tools">
+              <li>Go</li>
+              <li>Node.js</li>
+              <li>Fastify</li>
+              <li>Kafka</li>
+              <li>Temporal</li>
+              <li>DynamoDB</li>
+              <li>PostgreSQL</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="chapter" id="ai" data-side="left">
+        <div class="sheet">
+          <article class="card">
+            <p class="kicker">03 / AI engineering</p>
+            <h2>Extra hands</h2>
+            <p>I put Claude Code and Codex to work on planning, building and review. I own the design, and tests decide what ships.</p>
+            <ul class="tools" aria-label="Tools">
+              <li>Claude Code</li>
+              <li>Codex</li>
+              <li>Claude Agent SDK</li>
+              <li>Multi-agent workflows</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="chapter" id="cicd" data-side="right">
+        <div class="sheet">
+          <article class="card">
+            <p class="kicker">04 / CI/CD and cloud</p>
+            <h2>Then it ships</h2>
+            <p>I set up the pipeline and the cloud it runs on, then watch it with dashboards and alerts.</p>
+            <ul class="tools" aria-label="Tools">
+              <li>GitHub Actions</li>
+              <li>Docker</li>
+              <li>Terraform</li>
+              <li>AWS</li>
+              <li>Datadog</li>
+              <li>Prometheus</li>
+              <li>Vitest</li>
+              <li>Playwright</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="finale" id="play">
+        <div class="sheet">
+          <article class="card">
+            <p class="kicker invite">Your turn</p>
+            <h2 class="invite">Sail it yourself</h2>
+            <p class="invite">Collect seven crates, take them through build, test and deploy, and dock at the lighthouse.</p>
+            <div class="actions invite">
+              <button class="btn" type="button" data-action="helm">Take the helm</button>
+            </div>
+            <ul class="contact" id="contact" aria-label="Contact" hidden></ul>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <div class="hud" id="hud" hidden>
+      <div class="hud-top">
+        <ol class="slots" id="slots" aria-label="Cargo"></ol>
+        <p class="timer" id="timer" aria-label="Time">0:00.0</p>
+        <button class="btn btn-small btn-ghost" type="button" id="exit">Exit</button>
+      </div>
+      <div class="pointer" id="pointer" aria-hidden="true">
+        <svg viewBox="0 0 24 24" class="arrow" id="arrow"><path d="M12 2 21 20 12 15 3 20z" /></svg>
+        <p><span id="pointer-name"></span> <strong id="pointer-distance"></strong></p>
+      </div>
+      <p class="hint" id="hint"></p>
+      <aside class="label" id="label" aria-hidden="true">
+        <p class="label-name" id="label-name"></p>
+        <p id="label-note"></p>
+      </aside>
+      <p class="sr-only" id="announce" aria-live="polite"></p>
+      <div class="thumb" id="thumb" aria-hidden="true"><i></i></div>
+    </div>
+
+    <section class="shipped" id="shipped" aria-labelledby="shipped-title" hidden>
+      <div class="sheet">
+        <article class="card">
+          <p class="kicker">Docked</p>
+          <h2 id="shipped-title">Shipped.</h2>
+          <dl class="times">
+            <div><dt>Your time</dt><dd id="time-now"></dd></div>
+            <div><dt>Best</dt><dd id="time-best"></dd></div>
+          </dl>
+          <p id="profile-line"></p>
+          <div class="actions">
+            <button class="btn" type="button" id="again">Sail again</button>
+            <button class="btn btn-ghost-ink" type="button" id="back">Back to the tour</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

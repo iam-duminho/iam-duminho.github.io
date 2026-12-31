@@ -1,0 +1,250 @@
+:root {
+  --white: #fffdf8;
+  --shade: #dfe4f5;
+  --ink: #0b1440;
+  --signal: #ff4f2e;
+  --sun: #ffc93c;
+  --cobalt: #2450e0;
+  --leaf: #1f9d74;
+  --display: 'Big Shoulders Variable', 'Arial Narrow', Impact, sans-serif;
+  --text: 'Hanken Grotesk Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fold: 30px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font: 400 1.0625rem/1.55 var(--text);
+  color: var(--white);
+  background: var(--cobalt);
+  overflow-x: hidden;
+}
+[hidden] { display: none !important; }
+h1, h2, p, ol, ul, dl, dd { margin: 0; padding: 0; }
+ol, ul { list-style: none; }
+button { font: inherit; color: inherit; }
+
+:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; box-shadow: 0 0 0 6px var(--ink); }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
+/* Backdrop: the canvas when WebGL runs, a printed sea when it does not. */
+.fallback { position: fixed; inset: 0; z-index: 0; }
+.fallback svg { width: 100%; height: 100%; display: block; }
+#stage { position: fixed; inset: 0; width: 100%; height: 100%; display: none; z-index: 0; touch-action: pan-y; }
+.gl #stage { display: block; }
+.gl .fallback { display: none; }
+.playing #stage { touch-action: none; }
+
+.bar, .page, .hud, .shipped { position: relative; z-index: 2; }
+.bar {
+  position: fixed; inset: 0 0 auto 0; display: flex; align-items: center; gap: 16px;
+  padding: max(14px, env(safe-area-inset-top)) clamp(14px, 3vw, 32px) 0;
+  z-index: 5; pointer-events: none; transition: opacity 0.4s, visibility 0.4s;
+}
+.bar > * { pointer-events: auto; }
+.wordmark {
+  font: 800 1.35rem/1 var(--display); letter-spacing: 0.02em; text-transform: uppercase;
+  color: var(--white); text-decoration: none; padding: 9px 14px 7px; white-space: nowrap;
+  background: rgb(11 20 64 / 0.55); border-radius: 4px;
+}
+.bar .btn-small { margin-left: auto; }
+
+/* The hero already shows the name and the button. */
+.wordmark, .bar .btn-small { transition: opacity 0.4s, visibility 0.4s; }
+.gl.in-hero .wordmark, .gl.in-hero .bar .btn-small { opacity: 0; visibility: hidden; }
+
+.route { flex: 1; display: flex; justify-content: center; }
+.route ol { position: relative; display: flex; gap: clamp(18px, 5vw, 64px); padding: 12px 42px 24px; background: rgb(11 20 64 / 0.55); border-radius: 4px; }
+.route ol::before {
+  content: ''; position: absolute; left: 42px; right: 42px; top: 19px; height: 2px;
+  background: rgb(255 253 248 / 0.45);
+}
+.route a {
+  position: relative; display: block; width: 14px; height: 14px; color: var(--white); text-decoration: none;
+}
+.route a::before {
+  content: ''; position: absolute; inset: 0; border-radius: 50%; background: var(--cobalt); border: 2px solid var(--white);
+  transition: background 0.3s, transform 0.3s var(--ease);
+}
+.route a[aria-current='true']::before { background: var(--signal); transform: scale(1.4); }
+.route a span {
+  position: absolute; top: 22px; left: 50%; transform: translateX(-50%);
+  font: 700 0.92rem/1 var(--display); letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap;
+}
+.route a:focus-visible span, .route a:hover span, .route a[aria-current='true'] span { color: var(--sun); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 10px 22px;
+  border: 2px solid var(--ink); border-radius: 4px; background: var(--signal); color: var(--ink);
+  font: 800 1.15rem/1 var(--display); letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none;
+  cursor: pointer; box-shadow: 4px 5px 0 var(--ink); transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+.btn:hover { transform: translate(-1px, -2px); box-shadow: 5px 7px 0 var(--ink); }
+.btn:active { transform: translate(3px, 4px); box-shadow: 1px 1px 0 var(--ink); }
+.btn-small { min-height: 42px; padding: 8px 16px; font-size: 1rem; }
+.btn-ghost { background: rgb(11 20 64 / 0.55); color: var(--white); border-color: var(--white); box-shadow: 4px 5px 0 rgb(11 20 64 / 0.5); }
+.btn-ghost-ink { background: var(--white); color: var(--ink); }
+.actions { display: flex; flex-wrap: wrap; gap: 14px; }
+
+/* Folded sheets swing past the edge. Clip, not hidden, so sticky still works. */
+.page { overflow-x: clip; }
+
+/* Hero */
+.hero { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; padding: 96px clamp(18px, 5vw, 72px) clamp(28px, 6vh, 64px); }
+.name {
+  font: 900 clamp(4rem, 17vw, 12rem)/0.85 var(--display); text-transform: uppercase; color: var(--white); margin-bottom: 24px;
+}
+/* The printed name holds the place until the 3D one rises. It stays in the page for screen readers. */
+.gl .name { transition: opacity 0.5s; }
+.gl.ready .name { opacity: 0; }
+/* On a wide screen it stacks, clear of the boat folding in the middle. */
+@media (min-aspect-ratio: 1/1) and (min-width: 761px) {
+  .js .name { width: min-content; font-size: min(9vw, 16vh); }
+}
+.hero { position: relative; }
+.hero::after {
+  content: ''; position: absolute; inset: 30% 0 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse 55% 75% at 12% 100%, rgb(11 20 64 / 0.7), transparent 72%);
+}
+.hero-copy { max-width: 36rem; display: grid; gap: 14px; }
+.role { justify-self: start; padding: 8px 12px 6px; border-radius: 2px; background: var(--sun); color: var(--ink); font: 800 1.35rem/1 var(--display); letter-spacing: 0.08em; text-transform: uppercase; }
+.pitch { font: 800 clamp(2rem, 4.4vw, 3.4rem)/0.98 var(--display); text-transform: none; text-wrap: balance; text-shadow: 0 2px 0 rgb(11 20 64 / 0.35); }
+.hero-copy .actions { margin-top: 6px; }
+.hero-copy { transition: opacity 0.4s; }
+.gl:not(.in-hero) .hero-copy, .gl:not(.in-hero) .name { opacity: 0; }
+
+/* Chapters: white sheets with one folded corner */
+.chapter, .finale { position: relative; min-height: 165vh; display: flex; flex-direction: column; padding: 0 clamp(14px, 6vw, 96px); }
+.finale { min-height: 100vh; min-height: 100svh; }
+.sheet {
+  position: sticky; top: 16vh; width: min(30rem, 44vw);
+  filter: drop-shadow(6px 8px 0 rgb(11 20 64 / 0.22));
+  transition: opacity 0.6s, transform 0.9s var(--ease);
+  transform-origin: left center;
+}
+.chapter[data-side='right'] .sheet { margin-left: auto; transform-origin: right center; }
+.finale .sheet { top: 30vh; }
+.card {
+  position: relative; display: grid; gap: 14px; padding: 30px 30px 32px; color: var(--ink); background: var(--white);
+  clip-path: polygon(0 0, calc(100% - var(--fold)) 0, 100% var(--fold), 100% 100%, 0 100%);
+}
+.card::after {
+  content: ''; position: absolute; top: 0; right: 0; width: var(--fold); height: var(--fold);
+  background: linear-gradient(to top right, var(--shade) 50%, transparent 50%);
+}
+.kicker { font: 800 0.95rem/1 var(--display); letter-spacing: 0.16em; text-transform: uppercase; color: var(--signal); }
+.card h2 { font: 900 clamp(2.6rem, 4.6vw, 4rem)/0.92 var(--display); text-transform: none; text-wrap: balance; }
+.card p:not(.kicker) { max-width: 34ch; }
+.tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+.tools li {
+  padding: 8px 12px 6px; border: 2px dashed var(--ink); border-radius: 2px; background: var(--shade);
+  font: 800 1.1rem/1 var(--display); letter-spacing: 0.08em; text-transform: uppercase;
+}
+.tools li:nth-child(odd) { transform: rotate(-1.6deg); }
+.tools li:nth-child(even) { transform: rotate(1.2deg); }
+.contact { display: flex; flex-wrap: wrap; gap: 10px 18px; }
+.contact a { color: var(--ink); font-weight: 700; }
+
+.js.gl .sheet:not(.in) { opacity: 0; transform: perspective(1000px) rotateY(-32deg) translateX(-20px); }
+.js.gl .chapter[data-side='right'] .sheet:not(.in) { transform: perspective(1000px) rotateY(32deg) translateX(20px); }
+
+html:not(.gl) .chapter, html:not(.gl) .finale { min-height: 0; padding-block: 28px; }
+html:not(.gl) .sheet { position: static; width: min(34rem, 100%); }
+
+/* Game HUD */
+.hud { position: fixed; inset: 0; z-index: 3; pointer-events: none; opacity: 0; transition: opacity 0.5s; }
+.hud:not([hidden]) { opacity: 1; }
+.hud > * { pointer-events: auto; }
+.hud .pointer, .hud .hint, .hud .label, .hud .thumb, .hud .sr-only { pointer-events: none; }
+.hud-top {
+  position: absolute; inset: max(12px, env(safe-area-inset-top)) clamp(12px, 3vw, 28px) auto; display: flex; align-items: center; gap: 14px;
+}
+.slots { display: flex; gap: 6px; }
+.slot {
+  min-width: 38px; height: 36px; padding: 2px 10px 0; border: 2px dashed rgb(255 253 248 / 0.75); border-radius: 3px;
+  background: rgb(11 20 64 / 0.55); display: grid; place-items: center; color: var(--white);
+  font: 800 1rem/1 var(--display); letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap;
+}
+.slot.full { border: 2px solid var(--ink); background: var(--slot, var(--white)); animation: stamp 0.5s var(--ease); }
+.slot.full span { color: var(--white); text-shadow: 0 1px 0 rgb(11 20 64 / 0.7); }
+@keyframes stamp { from { transform: scale(1.9) rotate(-14deg); opacity: 0; } 60% { transform: scale(0.92); opacity: 1; } to { transform: none; } }
+.timer { padding: 8px 12px 6px; border-radius: 4px; background: rgb(11 20 64 / 0.55); font: 800 1.6rem/1 var(--display); font-variant-numeric: tabular-nums; margin-left: auto; }
+.pointer {
+  position: absolute; left: 50%; top: calc(max(12px, env(safe-area-inset-top)) + 58px); transform: translateX(-50%);
+  display: flex; align-items: center; gap: 10px; padding: 8px 16px 8px 10px; border-radius: 40px;
+  background: var(--white); color: var(--ink); box-shadow: 3px 4px 0 rgb(11 20 64 / 0.35); white-space: nowrap;
+  font: 700 1rem/1 var(--text);
+}
+.pointer strong { color: var(--signal); font-variant-numeric: tabular-nums; }
+.arrow { width: 26px; height: 26px; fill: var(--signal); stroke: var(--ink); stroke-width: 1.5; stroke-linejoin: round; }
+.hint {
+  position: absolute; left: 16px; right: 16px; width: fit-content; margin-inline: auto; bottom: max(26px, env(safe-area-inset-bottom));
+  padding: 10px 18px; background: rgb(11 20 64 / 0.72); border-radius: 4px; text-align: center; transition: opacity 0.6s;
+}
+.hint:empty, .hint.gone { opacity: 0; }
+.label {
+  position: absolute; left: clamp(14px, 3vw, 28px); bottom: max(86px, calc(env(safe-area-inset-bottom) + 70px)); width: min(20rem, calc(100vw - 28px));
+  padding: 16px 18px 18px; color: var(--ink); background: var(--white); border-left: 8px solid var(--tag, var(--signal));
+  clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 0 100%);
+  opacity: 0; transform: translateY(14px) rotate(-1deg); transition: opacity 0.4s, transform 0.5s var(--ease);
+}
+.label.show { opacity: 1; transform: rotate(-1deg); }
+.label-name { font: 900 2rem/1 var(--display); text-transform: uppercase; }
+.thumb { position: fixed; width: 92px; height: 92px; margin: -46px 0 0 -46px; border: 3px solid rgb(255 253 248 / 0.8); border-radius: 50%; opacity: 0; transition: opacity 0.2s; }
+.thumb.on { opacity: 1; }
+.thumb i { position: absolute; left: 50%; top: 50%; width: 30px; height: 30px; margin: -15px; border-radius: 50%; background: var(--white); box-shadow: 0 2px 0 rgb(11 20 64 / 0.4); }
+
+.shipped { position: fixed; inset: 0; z-index: 4; display: grid; align-items: end; padding: clamp(16px, 5vw, 64px); pointer-events: none; }
+.shipped[hidden] { display: none; }
+.shipped .sheet { position: relative; top: 0; bottom: auto; margin-left: 0; width: min(28rem, 100%); pointer-events: auto; opacity: 0; transform: translateY(40px); }
+.shipped.in .sheet { opacity: 1; transform: none; }
+.times { display: flex; gap: 28px; }
+.times dt { font: 700 0.8rem/1 var(--display); letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.7; }
+.times dd { font: 900 2.6rem/1.1 var(--display); font-variant-numeric: tabular-nums; }
+
+html.playing, html.playing body { overflow: hidden; }
+.playing .page, .playing .bar { opacity: 0; visibility: hidden; transition: opacity 0.4s, visibility 0s 0.4s; }
+.playing .sheet { transition-duration: 0.3s; }
+
+@media (max-aspect-ratio: 1/1), (max-width: 760px) {
+  .chapter { min-height: 150vh; }
+  .chapter, .finale { justify-content: flex-end; padding-inline: 12px; }
+  .sheet, .chapter[data-side='right'] .sheet { top: auto; bottom: max(14px, env(safe-area-inset-bottom)); width: 100%; margin-left: 0; }
+  .finale .sheet { bottom: 14px; top: auto; }
+  .card { padding: 22px 22px 24px; gap: 10px; }
+  .card h2 { font-size: clamp(2.2rem, 10vw, 3rem); }
+  .js.gl .sheet:not(.in), .js.gl .chapter[data-side='right'] .sheet:not(.in) { transform: perspective(900px) rotateX(-28deg) translateY(30px); }
+  .sheet, .chapter[data-side='right'] .sheet { transform-origin: bottom center; }
+  .hero { padding-top: 110px; }
+  .wordmark { display: none; }
+  .route { justify-content: flex-start; }
+  .route ol { gap: 26px; }
+  .route a span { width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .route ol { padding-bottom: 12px; }
+  .route ol::before { top: 19px; }
+  .slot { min-width: 0; width: clamp(22px, 6vw, 34px); height: auto; aspect-ratio: 1; padding: 0; }
+  .slot span { display: none; }
+  .hud-top { gap: 8px; }
+  .timer { font-size: 1.3rem; }
+  .shipped { align-items: end; padding: 12px; }
+}
+@media (max-width: 420px) {
+  .route ol { gap: 18px; }
+  .btn-small { padding-inline: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js.gl .sheet:not(.in), .shipped .sheet { transform: none !important; }
+  .slot.full { animation: none; }
+}
+
+/* Without WebGL the game cannot run, so everything that offers it goes. */
+html:not(.gl) .invite, html:not(.gl) [data-action='helm'] { display: none; }
