@@ -135,9 +135,14 @@ export function createStage(canvas: HTMLCanvasElement): Stage | null {
     step(dt)
   }
 
+  let width = 0
+  let height = 0
   function resize(): void {
-    const w = window.innerWidth
-    const h = window.innerHeight
+    const w = canvas.clientWidth || window.innerWidth
+    const h = canvas.clientHeight || window.innerHeight
+    if (w === width && h === height) return
+    width = w
+    height = h
     renderer.setSize(w, h, false)
     camera.aspect = w / h
     camera.updateProjectionMatrix()
@@ -159,6 +164,8 @@ export function createStage(canvas: HTMLCanvasElement): Stage | null {
     start: () => {
       if (running) return
       running = true
+      // The canvas has no size of its own until the page shows it.
+      resize()
       requestAnimationFrame(tick)
     },
     advance: (seconds) => {

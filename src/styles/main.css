@@ -37,7 +37,8 @@ button { font: inherit; color: inherit; }
 /* Backdrop: the canvas when WebGL runs, a printed sea when it does not. */
 .fallback { position: fixed; inset: 0; z-index: 0; }
 .fallback svg { width: 100%; height: 100%; display: block; }
-#stage { position: fixed; inset: 0; width: 100%; height: 100%; display: none; z-index: 0; touch-action: pan-y; }
+/* As tall as the screen without the phone's address bar, so the bar sliding in and out never resizes the canvas. */
+#stage { position: fixed; inset: 0; width: 100%; height: 100%; height: 100lvh; display: none; z-index: 0; touch-action: pan-y; }
 .gl #stage { display: block; }
 .gl .fallback { display: none; }
 .playing #stage { touch-action: none; }
@@ -218,6 +219,12 @@ html.playing, html.playing body { overflow: hidden; }
   .chapter, .finale { justify-content: flex-end; padding-inline: 12px; }
   .sheet, .chapter[data-side='right'] .sheet { top: auto; bottom: max(14px, env(safe-area-inset-bottom)); width: 100%; margin-left: 0; }
   .finale .sheet { bottom: 14px; top: auto; }
+  /* Measured from the top of the small viewport, so neither scrolling nor the address bar moves a card. They swap in place. */
+  .js.gl .page .sheet {
+    position: fixed; inset: calc(100vh - 14px) 12px auto; top: calc(100svh - max(14px, env(safe-area-inset-bottom)));
+    width: auto; translate: 0 -100%;
+  }
+  .js.gl .page .sheet:not(.in) { pointer-events: none; transition-duration: 0.2s; }
   .card { padding: 22px 22px 24px; gap: 10px; }
   .card h2 { font-size: clamp(2.2rem, 10vw, 3rem); }
   .js.gl .sheet:not(.in), .js.gl .chapter[data-side='right'] .sheet:not(.in) { transform: perspective(900px) rotateX(-28deg) translateY(30px); }
