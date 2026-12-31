@@ -61,6 +61,15 @@ button { font: inherit; color: inherit; }
 .wordmark, .bar .btn-small { transition: opacity 0.4s, visibility 0.4s; }
 .gl.in-hero .wordmark, .gl.in-hero .bar .btn-small { opacity: 0; visibility: hidden; }
 
+/* One spot in every mode: right under the bar and the HUD top row, clear of the centred pointer pill. */
+.btn.sound {
+  position: fixed; z-index: 5; width: 44px; height: 44px; min-height: 0; padding: 0;
+  top: calc(max(14px, env(safe-area-inset-top)) + 56px); right: clamp(14px, 3vw, 32px);
+}
+.sound svg { flex: none; width: 26px; height: 26px; fill: var(--white); stroke: var(--white); stroke-width: 2.2; stroke-linejoin: miter; stroke-linecap: square; }
+.sound .on, .sound .off { fill: none; }
+.sound[aria-pressed='true'] .off, .sound[aria-pressed='false'] .on { display: none; }
+
 .route { flex: 1; display: flex; justify-content: center; }
 .route ol { position: relative; display: flex; gap: clamp(18px, 5vw, 64px); padding: 12px 42px 24px; background: rgb(11 20 64 / 0.55); border-radius: 4px; }
 .route ol::before {
@@ -241,6 +250,10 @@ html.playing, html.playing body { overflow: hidden; }
   .hud-top { gap: 8px; }
   .timer { font-size: 1.3rem; }
   .shipped { align-items: end; padding: 12px; }
+}
+@media (max-width: 360px) {
+  /* "Take the helm" wraps to three lines here and is taller. */
+  .btn.sound { top: calc(max(14px, env(safe-area-inset-top)) + 74px); }
 }
 @media (max-width: 420px) {
   .route ol { gap: 18px; }

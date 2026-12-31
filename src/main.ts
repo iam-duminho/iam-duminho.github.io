@@ -10,6 +10,7 @@ import { createInput } from './app/input'
 import { createOpening } from './app/opening'
 import { createPage } from './app/page'
 import { createShippedPanel } from './app/shipped'
+import { createSound } from './app/sound'
 import { createSplash } from './app/splash'
 import { createStage } from './app/stage'
 import { createTourPose, tourAt } from './app/tour'
@@ -26,11 +27,14 @@ if (stage) {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   const thumb = document.getElementById('thumb')
   if (!thumb) throw new Error('#thumb is missing from index.html')
+  const soundButton = document.getElementById('sound')
+  if (!(soundButton instanceof HTMLButtonElement)) throw new Error('#sound is missing from index.html')
 
   const world = createWorld(stage.scene)
   const splash = createSplash(stage.scene)
   const hud = createHud()
   const shipped = createShippedPanel()
+  const sound = createSound(soundButton)
   const pose = createTourPose()
   const rig = new CameraRig(stage.camera, reduced)
 
@@ -86,6 +90,7 @@ if (stage) {
     view.stopWeight = pose.stopWeight
     view.intro = opening.camera
     rig.update(dt, frame.time, view)
+    sound.update(dt, drawn.x, drawn.z, drawn.speed)
 
     stage.light(game.day, drawn.x, drawn.z)
     world.setLit(game.lit)
